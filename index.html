@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Magnitudes Físicas</title>
+    <link rel="stylesheet" href="style.css"> <!-- Enlaza al archivo CSS externo -->
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Calculadora de Magnitudes Físicas</h1>
+        <!-- Tu nombre completo, como lo piden las condiciones -->
+        <p class="nombre-estudiante">Juan David Avendaño Iglesias</p>
+
+        <!-- Sección 1: Velocidad -->
+        <div class="seccion">
+            <h2>1. Velocidad (v = d / t)</h2>
+            <div class="campos">
+                <label for="d1">Distancia (d):</label>
+                <input type="number" id="d1" step="any" placeholder="Ingrese valor">
+                <label for="t1">Tiempo (t):</label>
+                <input type="number" id="t1" step="any" placeholder="Ingrese valor">
+                <button onclick="calcularVelocidad()">Calcular</button>
+                <p class="resultado" id="resVelocidad"></p>
+            </div>
+        </div>
+
+        <!-- Sección 2: Aceleración -->
+        <div class="seccion">
+            <h2>2. Aceleración (a = Δv / Δt)</h2>
+            <div class="campos">
+                <label for="dv2">Cambio de velocidad (Δv):</label>
+                <input type="number" id="dv2" step="any" placeholder="Ingrese valor">
+                <label for="dt2">Cambio de tiempo (Δt):</label>
+                <input type="number" id="dt2" step="any" placeholder="Ingrese valor">
+                <button onclick="calcularAceleracion()">Calcular</button>
+                <p class="resultado" id="resAceleracion"></p>
+            </div>
+        </div>
+
+        <!-- Sección 3: Fuerza -->
+        <div class="seccion">
+            <h2>3. Fuerza (F = m * a)</h2>
+            <div class="campos">
+                <label for="m3">Masa (m):</label>
+                <input type="number" id="m3" step="any" placeholder="Ingrese valor">
+                <label for="a3">Aceleración (a):</label>
+                <input type="number" id="a3" step="any" placeholder="Ingrese valor">
+                <button onclick="calcularFuerza()">Calcular</button>
+                <p class="resultado" id="resFuerza"></p>
+            </div>
+        </div>
+
+        <!-- Sección 4: Trabajo -->
+        <div class="seccion">
+            <h2>4. Trabajo (W = F * d * cos(θ))</h2>
+            <div class="campos">
+                <label for="f4">Fuerza (F):</label>
+                <input type="number" id="f4" step="any" placeholder="Ingrese valor">
+                <label for="d4">Distancia (d):</label>
+                <input type="number" id="d4" step="any" placeholder="Ingrese valor">
+                <label for="t4">Ángulo (θ en grados):</label>
+                <input type="number" id="t4" step="any" placeholder="Ingrese valor">
+                <button onclick="calcularTrabajo()">Calcular</button>
+                <p class="resultado" id="resTrabajo"></p>
+            </div>
+        </div>
+
+        <!-- Sección 5: Energía Cinética -->
+        <div class="seccion">
+            <h2>5. Energía Cinética (K = ½ * m * v²)</h2>
+            <div class="campos">
+                <label for="m5">Masa (m):</label>
+                <input type="number" id="m5" step="any" placeholder="Ingrese valor">
+                <label for="v5">Velocidad (v):</label>
+                <input type="number" id="v5" step="any" placeholder="Ingrese valor">
+                <button onclick="calcularEnergiaCinetica()">Calcular</button>
+                <p class="resultado" id="resCinetica"></p>
+            </div>
+        </div>
+
+        <!-- Sección 6: Energía Potencial Gravitatoria -->
+        <div class="seccion">
+            <h2>6. Energía Potencial Gravitatoria (U = m * g * h)</h2>
+            <div class="campos">
+                <label for="m6">Masa (m):</label>
+                <input type="number" id="m6" step="any" placeholder="Ingrese valor">
+                <label for="g6">Gravedad (g):</label>
+                <input type="number" id="g6" step="any" value="9.81" placeholder="9.81 por defecto">
+                <label for="h6">Altura (h):</label>
+                <input type="number" id="h6" step="any" placeholder="Ingrese valor">
+                <button onclick="calcularEnergiaPotencial()">Calcular</button>
+                <p class="resultado" id="resPotencial"></p>
+            </div>
+        </div>
+
+        <!-- Sección 7: Densidad -->
+        <div class="seccion">
+            <h2>7. Densidad (ρ = m / V)</h2>
+            <div class="campos">
+                <label for="m7">Masa (m):</label>
+                <input type="number" id="m7" step="any" placeholder="Ingrese valor">
+                <label for="v7">Volumen (V):</label>
+                <input type="number" id="v7" step="any" placeholder="Ingrese valor">
+                <button onclick="calcularDensidad()">Calcular</button>
+                <p class="resultado" id="resDensidad"></p>
+            </div>
+        </div>
+
+        <!-- Sección 8: Presión -->
+        <div class="seccion">
+            <h2>8. Presión (P = F / A)</h2>
+            <div class="campos">
+                <label for="f8">Fuerza (F):</label>
+                <input type="number" id="f8" step="any" placeholder="Ingrese valor">
+                <label for="a8">Área (A):</label>
+                <input type="number" id="a8" step="any" placeholder="Ingrese valor">
+                <button onclick="calcularPresion()">Calcular</button>
+                <p class="resultado" id="resPresion"></p>
+            </div>
+        </div>
+
+        <!-- Sección 9: Carga Eléctrica -->
+        <div class="seccion">
+            <h2>9. Carga Eléctrica (q = I * t)</h2>
+            <div class="campos">
+                <label for="i9">Corriente (I):</label>
+                <input type="number" id="i9" step="any" placeholder="Ingrese valor">
+                <label for="t9">Tiempo (t):</label>
+                <input type="number" id="t9" step="any" placeholder="Ingrese valor">
+                <button onclick="calcularCarga()">Calcular</button>
+                <p class="resultado" id="resCarga"></p>
+            </div>
+        </div>
+
+        <!-- Sección 10: Ley de Ohm -->
+        <div class="seccion">
+            <h2>10. Ley de Ohm (V = I * R)</h2>
+            <div class="campos">
+                <label for="i10">Corriente (I):</label>
+                <input type="number" id="i10" step="any" placeholder="Ingrese valor">
+                <label for="r10">Resistencia (R):</label>
+                <input type="number" id="r10" step="any" placeholder="Ingrese valor">
+                <button onclick="calcularOhm()">Calcular</button>
+                <p class="resultado" id="resOhm"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script> <!-- Enlaza al archivo JavaScript externo -->
+</body>
+</html>
